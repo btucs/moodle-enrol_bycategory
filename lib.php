@@ -611,7 +611,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
             return;
         }
 
-        $enrolresult = $this->enrol_user_manually($instance, $USER->id);
+        $enrolresult = $this->enrol_user_manually($instance, $USER->id, 0, $data);
 
         \core\notification::success(get_string('youenrolledincourse', 'enrol'));
 
@@ -628,9 +628,10 @@ class enrol_bycategory_plugin extends enrol_plugin {
      * @param stdClass $instance enrolment instance
      * @param int $userid
      * @param int $groupid optional group id to add user to, in case of enroling from waiting list
+     * @param stdClass|null $data data submitted via the enrolment form, containing the entered enrolment key
      * @return bool|array true if enroled else error code and message
      */
-    public function enrol_user_manually(stdClass $instance, $userid, $groupid = 0) {
+    public function enrol_user_manually(stdClass $instance, $userid, $groupid = 0, $data = null) {
         $timestart = time();
         if ($instance->enrolperiod) {
             $timeend = $timestart + $instance->enrolperiod;
@@ -649,7 +650,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
 
         // If the user enroled via group enrolment key, this bypasses the automatically adding to a
         // ... specific group based on the enrolment method settings.
-        if ($instance->password && $instance->customdec1) {
+        if ($instance->password && $instance->customdec1 && $data !== null && isset($data->enrolpassword)) {
             $groupid = enrol_bycategory_check_group_enrolment_key($instance->courseid, $data->enrolpassword);
             if ($groupid !== false) {
                 // Add user to group.

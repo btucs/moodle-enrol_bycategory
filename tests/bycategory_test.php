@@ -1088,6 +1088,65 @@ final class bycategory_test extends \advanced_testcase {
     }
 
     /**
+     * Test that a user self-enroling with a group enrolment key is added to the matching group.
+     *
+     * @covers \enrol_bycategory_plugin::enrol_self
+     */
+    public function test_enrol_self_group_enrolment_key(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+
+        enrol_bycategory_phpunit_util::enable_plugin();
+
+        $plugin = enrol_get_plugin('bycategory');
+
+        $user1 = $this->getDataGenerator()->create_user();
+
+        $studentrole = $DB->get_record('role', ['shortname' => 'student']);
+        $this->assertNotEmpty($studentrole);
+
+        // Create a course with two groups, only one of which has an enrolment key.
+        $course1 = $this->getDataGenerator()->create_course();
+        $group1 = $this->getDataGenerator()->create_group([
+            'courseid' => $course1->id,
+            'name' => 'group1',
+        ]);
+        $group2 = $this->getDataGenerator()->create_group([
+            'courseid' => $course1->id,
+            'name' => 'group2',
+            'enrolmentkey' => 'groupkey',
+        ]);
+
+        // Configure the enrol instance to use group enrolment keys.
+        $instance1 = $DB->get_record('enrol', ['courseid' => $course1->id, 'enrol' => 'bycategory'], '*', MUST_EXIST);
+        $instance1->customint6 = 1;                         // Allow new enrolments.
+        $instance1->customint4 = ENROL_DO_NOT_SEND_EMAIL;   // Avoid welcome message side effects.
+        $instance1->password = 'coursepassword';            // Instance password (different from the group key).
+        $instance1->customdec1 = 1;                         // Enable group enrolment keys.
+        $DB->update_record('enrol', $instance1);
+        $plugin->update_status($instance1, ENROL_INSTANCE_ENABLED);
+
+        // Reload the instance so it reflects the updated status.
+        $instance1 = $DB->get_record('enrol', ['id' => $instance1->id], '*', MUST_EXIST);
+
+        $this->assertFalse(groups_is_member($group1->id, $user1->id));
+        $this->assertFalse(groups_is_member($group2->id, $user1->id));
+
+        // Self-enrol as the logged-in user, passing the entered enrolment key via $data.
+        $this->setUser($user1);
+        $data = (object) ['enrolpassword' => 'groupkey'];
+        $plugin->enrol_self($instance1, $data);
+
+        // The user must be enroled and added to the group whose key matched.
+        $enrolparams = ['enrolid' => $instance1->id, 'userid' => $user1->id];
+        $this->assertTrue($DB->record_exists('user_enrolments', $enrolparams));
+        $this->assertTrue(groups_is_member($group2->id, $user1->id));
+        $this->assertFalse(groups_is_member($group1->id, $user1->id));
+    }
+
+    /**
      * Test Users should not be able to join multiple waitlists on the same course
      */
     public function test_waitlist_multi_join(): void {
