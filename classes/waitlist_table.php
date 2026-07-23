@@ -69,7 +69,8 @@ class enrol_bycategory_waitlist_table extends table_sql {
         $this->column_class('actions', 'text-nowrap');
         $this->pageable(true);
         $this->sortable(true, 'lastname', SORT_ASC);
-        $this->no_sorting('select', 'actions');
+        $this->no_sorting('select');
+        $this->no_sorting('actions');
 
         $where = 'ebw.instanceid = :instanceid';
 
