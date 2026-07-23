@@ -24,7 +24,7 @@
 
 /**
  * Upgrade function
- * @param number $oldversion
+ * @param int $oldversion
  * @return bool
  */
 function xmldb_enrol_bycategory_upgrade($oldversion) {
