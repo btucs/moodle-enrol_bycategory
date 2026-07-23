@@ -26,7 +26,6 @@
   * Creates an action icon with a badge to inform about amount
   */
 class enrol_bycategory_badge_action_icon {
-
     /**
      * Renders an action_icon with notification amount.
      *
@@ -74,7 +73,7 @@ class enrol_bycategory_badge_action_icon {
             $text = '';
         }
 
-        $link = new action_link($url, $text.$icon, $action, $attributes);
+        $link = new action_link($url, $text . $icon, $action, $attributes);
         $badgedata = $link->export_for_template($OUTPUT);
         $badgedata->amount = $amount;
 

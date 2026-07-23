@@ -40,7 +40,6 @@ require_once("$CFG->libdir/externallib.php");
  * Webservice to retrieve enrol_bycategory instance info
  */
 class get_instance_info extends external_api {
-
     /**
      * Parameters description
      *

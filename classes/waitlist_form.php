@@ -73,8 +73,12 @@ EOD;
         $mform->addElement('html', $message);
 
         if ($instance->password) {
-            $mform->addElement('password', 'enrolpassword', get_string('password', 'enrol_bycategory'),
-                    ['id' => 'enrolpassword_'.$instance->id]);
+            $mform->addElement(
+                'password',
+                'enrolpassword',
+                get_string('password', 'enrol_bycategory'),
+                ['id' => 'enrolpassword_' . $instance->id]
+            );
         }
 
         $this->add_action_buttons(false, get_string('joinwaitlist', 'enrol_bycategory'));
@@ -112,7 +116,6 @@ EOD;
                         // We can not hint because there are probably multiple passwords.
                         $errors['enrolpassword'] = get_string('passwordinvalid', 'enrol_bycategory');
                     }
-
                 } else {
                     $plugin = enrol_get_plugin('bycategory');
                     if ($plugin->get_config('showhint')) {

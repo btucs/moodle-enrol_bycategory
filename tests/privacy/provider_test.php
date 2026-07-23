@@ -48,7 +48,6 @@ global $CFG;
   * @covers \enrol_bycategory\privacy\provider
   */
 final class provider_test extends provider_testcase {
-
     /** @var stdClass */
     private $user1 = null;
     /** @var stdClass */

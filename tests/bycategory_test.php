@@ -31,10 +31,10 @@ use Exception;
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot.'/lib/setuplib.php');
-require_once($CFG->dirroot.'/enrol/bycategory/lib.php');
-require_once($CFG->dirroot.'/enrol/bycategory/locallib.php');
-require_once($CFG->dirroot.'/cohort/lib.php');
+require_once($CFG->dirroot . '/lib/setuplib.php');
+require_once($CFG->dirroot . '/enrol/bycategory/lib.php');
+require_once($CFG->dirroot . '/enrol/bycategory/locallib.php');
+require_once($CFG->dirroot . '/cohort/lib.php');
 require_once(__DIR__ . '/util.php');
 
 
@@ -117,7 +117,7 @@ final class bycategory_test extends \advanced_testcase {
         $this->assertEquals(3, $DB->count_records('user_enrolments'));
         $DB->insert_record('user_lastaccess', [
             'userid' => $user2->id, 'courseid' => $course1->id,
-            'timeaccess' => $now - 60 * 60 * 24 * 20,  // ... now - 2 weeks, 6 days .
+            'timeaccess' => $now - 60 * 60 * 24 * 20, // ... now - 2 weeks, 6 days .
         ]);
         $DB->insert_record('user_lastaccess', [
             'userid' => $user3->id, 'courseid' => $course1->id,
@@ -823,8 +823,10 @@ final class bycategory_test extends \advanced_testcase {
         $plugin->enrol_user($instance1, $user2->id, $editingteacherrole->id);
 
         $this->setUser($guest);
-        $this->assertStringContainsString(get_string('noguestaccess', 'enrol'),
-                $plugin->can_self_enrol($instance1, true));
+        $this->assertStringContainsString(
+            get_string('noguestaccess', 'enrol'),
+            $plugin->can_self_enrol($instance1, true)
+        );
 
         $this->setUser($user1);
         $this->assertTrue($plugin->can_self_enrol($instance1, true));
@@ -1237,8 +1239,10 @@ final class bycategory_test extends \advanced_testcase {
         $this->assertEquals(get_string('errorminpasswordlength', 'auth', $CFG->minpasswordlength), $errors['enrol_bycategory0']);
         $this->assertEquals(get_string('errorminpassworddigits', 'auth', $CFG->minpassworddigits), $errors['enrol_bycategory1']);
         $this->assertEquals(get_string('errorminpasswordupper', 'auth', $CFG->minpasswordupper), $errors['enrol_bycategory2']);
-        $this->assertEquals(get_string('errorminpasswordnonalphanum', 'auth', $CFG->minpasswordnonalphanum),
-            $errors['enrol_bycategory3']);
+        $this->assertEquals(
+            get_string('errorminpasswordnonalphanum', 'auth', $CFG->minpasswordnonalphanum),
+            $errors['enrol_bycategory3']
+        );
 
         $enrolmentdata = ['password' => 'Testingtest123@'];
         $errors = $plugin->validate_enrol_plugin_data($enrolmentdata);

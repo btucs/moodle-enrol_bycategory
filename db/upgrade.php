@@ -33,7 +33,6 @@ function xmldb_enrol_bycategory_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2022060205) {
-
         // Define table enrol_bycategory_waitlist to be created.
         $table = new xmldb_table('enrol_bycategory_waitlist');
 
@@ -61,7 +60,6 @@ function xmldb_enrol_bycategory_upgrade($oldversion) {
     }
 
     if ($oldversion < 2022060206) {
-
         // Define field notified to be added to enrol_bycategory_waitlist.
         $table = new xmldb_table('enrol_bycategory_waitlist');
         $field = new xmldb_field('notified', XMLDB_TYPE_INTEGER, '3', null, XMLDB_NOTNULL, null, '0', 'timemodified');
@@ -76,7 +74,6 @@ function xmldb_enrol_bycategory_upgrade($oldversion) {
     }
 
     if ($oldversion < 2022060210) {
-
         // Define table enrol_bycategory_token to be created.
         $table = new xmldb_table('enrol_bycategory_token');
 
@@ -106,7 +103,6 @@ function xmldb_enrol_bycategory_upgrade($oldversion) {
     }
 
     if ($oldversion < 2023051200) {
-
         $sql = "UPDATE {enrol}
                 SET customchar1 = CAST(customint7 AS VARCHAR(255)), customint7 = NULL,
                     customchar2 = CAST(customint8 AS VARCHAR(255)), customint8 = NULL

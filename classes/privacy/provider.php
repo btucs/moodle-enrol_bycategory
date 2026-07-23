@@ -26,10 +26,12 @@ namespace enrol_bycategory\privacy;
 use context;
 use context_course;
 use core_privacy\local\metadata\collection;
+use core_privacy\local\metadata\provider as MetadataProvider;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
-use core_privacy\local\request\content_writer;
 use core_privacy\local\request\contextlist;
+use core_privacy\local\request\core_userlist_provider;
+use core_privacy\local\request\plugin\provider as PluginProvider;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
@@ -42,9 +44,7 @@ use core_privacy\local\request\writer;
  * @author      Matthias Tylkowski
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\provider, \core_privacy\local\request\plugin\provider,
-    \core_privacy\local\request\core_userlist_provider {
-
+class provider implements core_userlist_provider, MetadataProvider, PluginProvider {
     /**
      * Returns meta data about this system.
      *
@@ -125,7 +125,7 @@ class provider implements \core_privacy\local\metadata\provider, \core_privacy\l
 
         $user = $contextlist->get_user();
 
-        list($contextsql, $contextparams) = $DB->get_in_or_equal($contextlist->get_contextids(), SQL_PARAMS_NAMED);
+        [$contextsql, $contextparams] = $DB->get_in_or_equal($contextlist->get_contextids(), SQL_PARAMS_NAMED);
 
         $sql = "SELECT ebw.*, e.courseid
                   FROM {enrol_bycategory_waitlist} ebw
@@ -173,14 +173,15 @@ class provider implements \core_privacy\local\metadata\provider, \core_privacy\l
         }
 
         $enrolids = $DB->get_fieldset_select(
-            'enrol', 'id',
+            'enrol',
+            'id',
             'courseid = :courseid AND enrol = :enrol',
             [
                 'courseid' => $context->instanceid,
                 'enrol' => 'bycategory',
             ]
         );
-        list($insql, $inparams) = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
+        [$insql, $inparams] = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
         $select = "instanceid $insql";
         $DB->delete_records_select('enrol_bycategory_waitlist', $select, $inparams);
     }
@@ -206,7 +207,7 @@ class provider implements \core_privacy\local\metadata\provider, \core_privacy\l
                 $courseids[] = $context->instanceid;
             }
         }
-        list($coursesql, $courseparams) = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED);
+        [$coursesql, $courseparams] = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED);
         $enrolids = $DB->get_fieldset_select(
             'enrol',
             'id',
@@ -215,7 +216,7 @@ class provider implements \core_privacy\local\metadata\provider, \core_privacy\l
                 'enrol' => 'bycategory',
             ] + $courseparams
         );
-        list($insql, $inparams) = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
+        [$insql, $inparams] = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
         $select = "userid = :userid AND instanceid $insql";
         $params = $inparams + ['userid' => $user->id];
 
@@ -239,7 +240,8 @@ class provider implements \core_privacy\local\metadata\provider, \core_privacy\l
         $userids = $userlist->get_userids();
 
         $enrolids = $DB->get_fieldset_select(
-            'enrol', 'id',
+            'enrol',
+            'id',
             'courseid = :courseid AND enrol = :enrol',
             [
                 'courseid' => $context->instanceid,
@@ -247,8 +249,8 @@ class provider implements \core_privacy\local\metadata\provider, \core_privacy\l
             ]
         );
 
-        list($enrolsql, $enrolparams) = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
-        list($usersql, $userparams) = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
+        [$enrolsql, $enrolparams] = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
+        [$usersql, $userparams] = $DB->get_in_or_equal($userids, SQL_PARAMS_NAMED);
         $params = $enrolparams + $userparams;
 
         $select = "instanceid $enrolsql AND userid $usersql";

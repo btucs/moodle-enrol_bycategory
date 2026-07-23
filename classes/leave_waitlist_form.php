@@ -30,7 +30,6 @@ require_once("$CFG->libdir/formslib.php");
  * MoodleQuickForm to leave the waiting list
  */
 class enrol_bycategory_leave_waitlist_form extends moodleform {
-
     /** @var stdClass */
     protected $instance;
 

@@ -39,7 +39,6 @@ require_once($CFG->dirroot . '/enrol/bycategory/lib.php');
  * @covers \enrol_bycategory_waitlist
  */
 final class waitlist_test extends \advanced_testcase {
-
     /** @var string */
     private $tablename = 'enrol_bycategory_waitlist';
     /** @var int */

@@ -61,7 +61,7 @@ if ($confirm && confirm_sesskey()) {
     $enrolinstances = enrol_get_instances($targetcourse->id, true);
     $targetenrolinstance = null;
     foreach ($enrolinstances as $enrolinstance) {
-        if ($enrolinstance->id == $targetenrolid ) {
+        if ($enrolinstance->id == $targetenrolid) {
             $targetenrolinstance = $enrolinstance;
             break;
         }
@@ -73,7 +73,7 @@ if ($confirm && confirm_sesskey()) {
 
     $enrol = enrol_get_plugin($targetenrolinstance->enrol);
     $groups = array_reduce($useridsgroups, function ($carry, $item) {
-        list($userid, $groupid) = explode('-', $item);
+        [$userid, $groupid] = explode('-', $item);
         if (!empty($userid) && !empty($groupid)) {
             $carry[$userid] = $groupid;
         }
@@ -151,4 +151,3 @@ echo $OUTPUT->header();
 echo $OUTPUT->heading($title);
 echo $OUTPUT->confirm(markdown_to_html($confirmmessage), $yesurl, $returnurl);
 echo $OUTPUT->footer();
-

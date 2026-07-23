@@ -62,8 +62,12 @@ class enrol_bycategory_enrol_form extends moodleform {
 
         if ($instance->password) {
             // Change the id of self enrolment key input as there can be multiple self enrolment methods.
-            $mform->addElement('password', 'enrolpassword', get_string('password', 'enrol_bycategory'),
-                    ['id' => 'enrolpassword_'.$instance->id]);
+            $mform->addElement(
+                'password',
+                'enrolpassword',
+                get_string('password', 'enrol_bycategory'),
+                ['id' => 'enrolpassword_' . $instance->id]
+            );
             $context = context_course::instance($this->instance->courseid);
             $userfieldsapi = \core_user\fields::for_userpic();
             $ufields = $userfieldsapi->get_sql('u', false, '', '', false)->selects;
@@ -75,17 +79,18 @@ class enrol_bycategory_enrol_form extends moodleform {
                     $mform->addElement('static', 'keyholder', '', get_string('keyholder', 'enrol_bycategory'));
                 }
                 $keyholdercontext = context_user::instance($keyholder->id);
-                if ($USER->id == $keyholder->id || has_capability('moodle/user:viewdetails', context_system::instance()) ||
-                        has_coursecontact_role($keyholder->id)) {
+                if (
+                    $USER->id == $keyholder->id || has_capability('moodle/user:viewdetails', context_system::instance()) ||
+                        has_coursecontact_role($keyholder->id)
+                ) {
                     $profilelink = '<a href="' . $CFG->wwwroot . '/user/view.php?id=' . $keyholder->id . '&amp;course=' .
                     $this->instance->courseid . '">' . fullname($keyholder) . '</a>';
                 } else {
                     $profilelink = fullname($keyholder);
                 }
                 $profilepic = $OUTPUT->user_picture($keyholder, ['size' => 35, 'courseid' => $this->instance->courseid]);
-                $mform->addElement('static', 'keyholder'.$keyholdercount, '', $profilepic . $profilelink);
+                $mform->addElement('static', 'keyholder' . $keyholdercount, '', $profilepic . $profilelink);
             }
-
         } else {
             $mform->addElement('static', 'nokey', '', get_string('nopassword', 'enrol_bycategory'));
         }
@@ -132,7 +137,6 @@ class enrol_bycategory_enrol_form extends moodleform {
                         // We can not hint because there are probably multiple passwords.
                         $errors['enrolpassword'] = get_string('passwordinvalid', 'enrol_bycategory');
                     }
-
                 } else {
                     $plugin = enrol_get_plugin('bycategory');
                     if ($plugin->get_config('showhint')) {

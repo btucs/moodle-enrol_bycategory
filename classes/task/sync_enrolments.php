@@ -33,7 +33,6 @@ namespace enrol_bycategory\task;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sync_enrolments extends \core\task\scheduled_task {
-
     /**
      * Name for this task.
      *
@@ -51,5 +50,4 @@ class sync_enrolments extends \core\task\scheduled_task {
         $trace = new \text_progress_trace();
         $enrol->sync($trace);
     }
-
 }

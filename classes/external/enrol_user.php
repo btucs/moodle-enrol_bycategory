@@ -41,7 +41,6 @@ require_once("$CFG->libdir/externallib.php");
  * Webservice to retrieve enrol_bycategory instance info
  */
 class enrol_user extends external_api {
-
     /**
      * Parameters description
      *
@@ -123,7 +122,6 @@ class enrol_user extends external_api {
                 } else {
                     $instances[] = $courseenrolinstance;
                 }
-
             }
         }
         if (empty($instances)) {
@@ -136,7 +134,6 @@ class enrol_user extends external_api {
             $enrolstatus = $enrol->can_self_enrol($instance);
             if ($enrolstatus === true) {
                 if ($instance->password && $params['password'] !== $instance->password) {
-
                     // Check if we are using group enrolment keys.
                     if ($instance->customint1) {
                         require_once($CFG->dirroot . "/enrol/bycategory/locallib.php");
@@ -190,7 +187,6 @@ class enrol_user extends external_api {
                             $waitlist->add_user($USER->id);
                         }
                         $enrolled = true;
-
                     }
                     break;
                 }

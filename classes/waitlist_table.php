@@ -29,7 +29,6 @@ require_once("$CFG->libdir/tablelib.php");
  * Waiting list table
  */
 class enrol_bycategory_waitlist_table extends table_sql {
-
     /** @var stdClass */
     private $course;
 
@@ -260,7 +259,7 @@ class enrol_bycategory_waitlist_table extends table_sql {
         ]);
 
         // Preselect current course.
-        $mapselected = function($current) {
+        $mapselected = function ($current) {
             $current->selected = $current->id == $this->course->id;
 
             return $current;

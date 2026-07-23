@@ -33,7 +33,6 @@ namespace enrol_bycategory\task;
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class send_expiry_notifications extends \core\task\scheduled_task {
-
     /**
      * Name for this task.
      *

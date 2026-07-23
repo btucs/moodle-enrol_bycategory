@@ -33,8 +33,6 @@ namespace enrol_bycategory\output;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mobile {
-
-
     /**
      * Returns the JS to implement app support for enrol self test.
      *
@@ -51,5 +49,4 @@ class mobile {
             'files' => '',
         ];
     }
-
 }

@@ -25,8 +25,8 @@
  defined('MOODLE_INTERNAL') || die();
 
 use core\message\message;
-require_once($CFG->dirroot.'/group/lib.php');
-require_once($CFG->dirroot.'/cohort/lib.php');
+require_once($CFG->dirroot . '/group/lib.php');
+require_once($CFG->dirroot . '/cohort/lib.php');
 require_once($CFG->dirroot . '/enrol/bycategory/locallib.php');
 
 /**
@@ -47,7 +47,6 @@ function enrol_bycategory_get_fontawesome_icon_map() {
  * Class enrol_bycategory_plugin.
  */
 class enrol_bycategory_plugin extends enrol_plugin {
-
     /** @var mixed|stdClass  */
     protected $lastenroller = null;
     /** @var int */
@@ -162,10 +161,12 @@ class enrol_bycategory_plugin extends enrol_plugin {
         $cohorts = [0 => get_string('no')];
         $allcohorts = cohort_get_available_cohorts($context, 0, 0, 0);
         if (!empty($instance->customint8) && !isset($allcohorts[$instance->customint8])) {
-            $c = $DB->get_record('cohort',
-                                ['id' => (int) $instance->customint8],
-                                'id, name, idnumber, contextid, visible',
-                                IGNORE_MISSING);
+            $c = $DB->get_record(
+                'cohort',
+                ['id' => (int) $instance->customint8],
+                'id, name, idnumber, contextid, visible',
+                IGNORE_MISSING
+            );
             if ($c) {
                 // Current cohort was not found because current user can not see it. Still keep it.
                 $allcohorts[$instance->customint8] = $c;
@@ -174,7 +175,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
         foreach ($allcohorts as $c) {
             $cohorts[$c->id] = format_string($c->name, true, ['context' => context::instance_by_id($c->contextid)]);
             if ($c->idnumber) {
-                $cohorts[$c->id] .= ' ['.s($c->idnumber).']';
+                $cohorts[$c->id] .= ' [' . s($c->idnumber) . ']';
             }
         }
         if (!empty($instance->customint8) && !isset($allcohorts[$instance->customint8])) {
@@ -195,8 +196,12 @@ class enrol_bycategory_plugin extends enrol_plugin {
         $mform->setDefault('customchar2', 0);
         $mform->addHelpButton('customchar2', 'enablewaitlist', 'enrol_bycategory');
 
-        $mform->addElement('select', 'customint4', get_string('sendcoursewelcomemessage', 'enrol_bycategory'),
-                enrol_send_welcome_email_options());
+        $mform->addElement(
+            'select',
+            'customint4',
+            get_string('sendcoursewelcomemessage', 'enrol_bycategory'),
+            enrol_send_welcome_email_options()
+        );
         $mform->addHelpButton('customint4', 'sendcoursewelcomemessage', 'enrol_bycategory');
 
         $options = ['cols' => '60', 'rows' => '8'];
@@ -510,7 +515,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
             }
             // Get all enrol methods the current course and check if user is already enroled.
             $enrolids = $DB->get_fieldset_select('enrol', 'id', 'courseid = :courseid', ['courseid' => $instance->courseid]);
-            list($insql, $inparams) = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
+            [$insql, $inparams] = $DB->get_in_or_equal($enrolids, SQL_PARAMS_NAMED);
             $params = ['userid' => $USER->id] + $inparams;
             if ($DB->count_records_select('user_enrolments', "userid = :userid AND enrolid $insql", $params) > 0) {
                 return get_string('canntenrol', 'enrol_bycategory');
@@ -560,7 +565,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
             }
             $enrol = $this->get_name();
 
-            return get_string('pluginname', 'enrol_'.$enrol) . $role;
+            return get_string('pluginname', 'enrol_' . $enrol) . $role;
         } else {
             return format_string($instance->name);
         }
@@ -730,7 +735,6 @@ class enrol_bycategory_plugin extends enrol_plugin {
             $instance = reset($instances);
             $instanceid = $instance->id;
         } else {
-
             $instanceid = $this->add_instance($course, (array)$data);
         }
         $step->set_mapping('enrol', $oldid, $instanceid);
@@ -932,7 +936,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
         core_php_time_limit::raise();
         raise_memory_limit(MEMORY_HUGE);
 
-        $trace->output('Processing '.$name.' waitlist notifications...');
+        $trace->output('Processing ' . $name . ' waitlist notifications...');
 
         $courseswithspace = enrol_bycategory_waitlist::select_courses_with_available_space();
         if (count($courseswithspace) === 0) {
@@ -945,14 +949,13 @@ class enrol_bycategory_plugin extends enrol_plugin {
         $waitlistentries = enrol_bycategory_waitlist::select_users_from_waitlist_for_notification(array_keys($courseswithspace));
 
         $count = count($waitlistentries);
-        $trace->output('preparing to notifify '.$count.' users.' );
+        $trace->output('preparing to notifify ' . $count . ' users.');
 
         $userfrom = core_user::get_noreply_user();
         $now = time();
 
         if ($count > 0) {
             foreach ($waitlistentries as $waitlistentry) {
-
                 $token = $this->create_token();
                 $DB->insert_record('enrol_bycategory_token', [
                     'token' => $token,
@@ -1110,7 +1113,7 @@ class enrol_bycategory_plugin extends enrol_plugin {
         $a->coursename = format_string($course->fullname, true, ['context' => $context]);
         $a->profileurl = "$CFG->wwwroot/user/view.php?id=$user->id&course=$course->id";
 
-        if (!empty($instance->customtext1) &&trim($instance->customtext1) !== '') {
+        if (!empty($instance->customtext1) && trim($instance->customtext1) !== '') {
             $message = $instance->customtext1;
             $key = ['{$a->coursename}', '{$a->profileurl}', '{$a->fullname}', '{$a->email}'];
             $value = [$a->coursename, $a->profileurl, fullname($user), $user->email];
@@ -1135,7 +1138,9 @@ class enrol_bycategory_plugin extends enrol_plugin {
         }
 
         $subject = get_string('welcometocourse', 'enrol_bycategory', format_string(
-            $course->fullname, true, ['context' => $context]
+            $course->fullname,
+            true,
+            ['context' => $context]
         ));
 
         $sendoption = $instance->customint4;
@@ -1365,7 +1370,6 @@ class enrol_bycategory_plugin extends enrol_plugin {
         if (!enrol_is_enabled($plugin)) {
             $pluginname = get_string('pluginname', 'enrol_' . $plugin);
             $errors['plugindisabled'] = new lang_string('plugindisabled', 'enrol', $pluginname);
-
         }
 
         $policy = $this->get_config('usepasswordpolicy');
