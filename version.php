@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'enrol_bycategory';
-$plugin->release = '1.4.1';
-$plugin->version = 2025092200;
+$plugin->release = '1.4.2';
+$plugin->version = 2026072300;
 $plugin->requires = 2024042200; // Moodle 4.4.
 $plugin->maturity = MATURITY_STABLE;
