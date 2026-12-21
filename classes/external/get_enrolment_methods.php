@@ -25,6 +25,7 @@
 namespace enrol_bycategory\external;
 
 use context_course;
+use core_external\util;
 use external_api;
 use external_function_parameters;
 use external_multiple_structure;
@@ -88,7 +89,7 @@ class get_enrolment_methods extends external_api {
 
                 array_push($returninstances, [
                 'id' => $instance->id,
-                'name' => external_format_string($name, $context),
+                'name' => util::format_string($name, $context),
                 ]);
             }
         }
