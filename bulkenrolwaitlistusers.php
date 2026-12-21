@@ -31,7 +31,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $enrolid = required_param('enrolid', PARAM_INT);
 $userids = required_param_array('userids', PARAM_INT);
-$useridsgroups = optional_param_array('groups', [], PARAM_ALPHANUMEXT); // Format: [userid]-[groupid].
+// The 'groups' param contains pairs of user and group ids joined by a dash, e.g. "2-3".
+$useridsgroups = optional_param_array('groups', [], PARAM_ALPHANUMEXT);
 $targetcourseid = required_param('targetcourseid', PARAM_INT);
 $targetenrolid = required_param('targetenrolid', PARAM_INT);
 $confirm = optional_param('confirm', false, PARAM_BOOL);
