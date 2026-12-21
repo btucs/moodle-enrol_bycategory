@@ -24,7 +24,6 @@
 
 namespace enrol_bycategory\output;
 
-
 /**
  * Mobile output class for enrol_bycategory
  *

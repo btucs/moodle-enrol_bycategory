@@ -23,6 +23,7 @@
  *             based on work by 2012 Petr Skoda {@link http://skodak.org}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace enrol_bycategory;
 
 use enrol_bycategory_phpunit_util;
