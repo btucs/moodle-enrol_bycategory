@@ -20,11 +20,11 @@ The teacher can manually enrol participants from the waiting list into the cours
 
 If the course uses groups, a group can be selected in the enrol configuration. Users which enrol via this enrolement method will then be automatically added as members to the selected group
 
-This is useful if the course has multiple enrolment methods and also uses groups to show different content to different users. 
+This is useful if the course has multiple enrolment methods and also uses groups to show different content to different users.
 
 ## License ##
 
-2022 Matthias Tylkowski <matthias.tylkowski@b-tu.de>
+2022-2026 Matthias Tylkowski <matthias.tylkowski@b-tu.de>
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
